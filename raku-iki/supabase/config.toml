@@ -1,0 +1,4 @@
+[functions.raku-iki]
+# Supabase のログイン証明（JWT）の確認を切る。Claude は Supabase の JWT を持っていないため。
+# 鍵をかけたいときは RAKU_IKI_MCP_KEY を設定する（auth.ts が確かめる）
+verify_jwt = false

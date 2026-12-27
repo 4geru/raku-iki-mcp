@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "@modelcontextprotocol/server": "npm:@modelcontextprotocol/server@2.6.0",
+    "@modelcontextprotocol/server/ext/skills": "npm:@modelcontextprotocol/server@2.6.0/ext/skills",
+    "zod": "npm:zod@4.6.7",
+    "@std/assert": "jsr:@std/assert@1"
+  }
+}
