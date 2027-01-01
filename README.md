@@ -2,6 +2,16 @@
 
 TypeScript で MCP サーバーを作るハンズオンのコードです。TypeScript が読めて API を作ったことがあり、MCP は初めての人に向けています。家族の名前と日付は架空です。
 
+## 動画
+
+| 動画 | コード |
+|---|---|
+| [Tools 編](https://youtu.be/1PaPWHeGXT0) | [`birthday/`](birthday/README.md) |
+| [Apps 編](https://youtu.be/MVQkgOOvZ3A) | [`egg-timer/`](egg-timer/README.md) |
+| [Skills 編](https://youtu.be/EV0xaE6mno4) | [`english/`](english/README.md) |
+
+## フォルダ
+
 | フォルダ | 中身 |
 |---|---|
 | [`birthday/`](birthday/README.md) | Tools 編の 1〜6 章のコード。フォルダを開くと、前の段階から変わった行が見られる |
@@ -19,3 +29,7 @@ TypeScript で MCP サーバーを作るハンズオンのコードです。Type
 | Skills | `skills/english-word-notes/` | 英語の質問の答えに、単語メモを付ける |
 
 動かし方は、それぞれのフォルダの README にあります。
+
+## ライセンス
+
+[MIT](LICENSE)
