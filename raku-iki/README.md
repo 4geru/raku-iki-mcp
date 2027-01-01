@@ -6,7 +6,7 @@ MCP の Tools・Apps・Skills を 1 つずつ入れた、Supabase Edge Functions
 |---|---|---|---|
 | Tools | 家族の誕生日（架空の日付） | `get_birthday` | `tools/get_birthday/` |
 | Apps | 画面つきのゆで卵タイマー | `start_egg_timer` | `apps/start_egg_timer/` |
-| Skills | 英語の質問に単語メモを付ける手順書 | `english-word-notes` | `skills/english-word-notes/` |
+| Skills | 英語の質問に単語メモを付ける Skill | `english-word-notes` | `skills/english-word-notes/` |
 
 ファイルは `supabase/functions/raku-iki/` にあります。1 つの機能につき、フォルダを 1 つ使います。フォルダの名前は、呼び出す名前と同じです。
 
@@ -17,7 +17,7 @@ raku-iki/
 ├── auth.ts                     鍵を確かめる所
 ├── tools/get_birthday/         index.ts
 ├── apps/start_egg_timer/       index.ts（tool）・ui.ts（画面）
-└── skills/english-word-notes/  index.ts（手順書）
+└── skills/english-word-notes/  index.ts（SKILL.md の中身）
 ```
 
 機能を増やすときは、同じようにフォルダを作り、`app.ts` に登録の行を足します。
@@ -46,15 +46,17 @@ supabase link --project-ref <project-ref>
 supabase functions deploy raku-iki
 ```
 
+CLI の 3.4.0 以降では、deploy の前に確認を聞かれます。`y` を入れてください（Enter だけだと公開されません）。
+
 URL は `https://<project-ref>.supabase.co/functions/v1/raku-iki` です。
 
 初めは鍵がないので、URL を知っている人は誰でも呼べます。入っている日付は架空です。
 
 ## Claude につなぐ
 
-1. [コネクタの画面](https://claude.ai/customize/connectors) で「Add」→「Add custom connector」を選ぶ
+1. [コネクタの画面](https://claude.ai/customize/connectors) で「追加」→「カスタムコネクタを追加」を選ぶ
 2. 上の URL を入れる
-3. サインインは「No sign-in」を選ぶ（鍵をかけたときは下の節）
+3. サインイン方法が「サインインなし」になっているのを確かめる（鍵をかけたときは下の節）
 4. 会話で「お母さんの誕生日まであと何日？」「半熟のゆで卵を作りたい」「elaborate ってどういう意味？」と聞く
 
 Team と Enterprise では、Owner がコネクタを追加します。

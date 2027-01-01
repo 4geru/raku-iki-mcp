@@ -4,7 +4,10 @@ TypeScript で MCP サーバーを作るハンズオンのコードです。Type
 
 | フォルダ | 中身 |
 |---|---|
-| [`birthday/`](birthday/README.md) | 動画の 1〜6 章のコード。フォルダを開くと、前の段階から変わった行が見られる |
+| [`birthday/`](birthday/README.md) | Tools 編の 1〜6 章のコード。フォルダを開くと、前の段階から変わった行が見られる |
+| [`egg-timer/`](egg-timer/README.md) | Apps 編のコード。会話の中に出る、ゆで卵タイマー |
+| [`egg-timer-test/`](egg-timer-test/README.md) | Apps 編で使う、画面の確認用ページ |
+| [`english/`](english/README.md) | Skills 編のコード。英語の答えに単語メモを付ける Skill |
 | [`raku-iki/`](raku-iki/README.md) | Tools・Apps・Skills を 1 つのサーバーにまとめた配布用。機能ごとにフォルダを分けている |
 
 `raku-iki/` に入っている機能:

@@ -193,7 +193,7 @@ addEventListener("message", (event) => {
   const m = event.data;
   if (event.source !== parent || !m || m.jsonrpc !== "2.0") return;
   if (m.id === 1 && m.result) {
-    // あいさつの返事が来たら「準備できた」と伝え、画面の高さも知らせる
+    // 初期化のレスポンスが来たら「準備できた」と伝え、画面の高さも知らせる
     applyTheme(m.result.hostContext);
     send({ method: "ui/notifications/initialized" });
     new ResizeObserver(() => {
@@ -214,7 +214,7 @@ addEventListener("message", (event) => {
 });
 
 render();
-// ホストの中にいるときだけ、あいさつする（ブラウザで直接開いても動く）
+// ホストの中にいるときだけ、初期化する（ブラウザで直接開いても動く）
 if (parent !== window) {
   send({ id: 1, method: "ui/initialize", params: { appInfo: { name: "egg-timer", version: "1.0.0" }, appCapabilities: {}, protocolVersion: "2026-01-26" } });
 }

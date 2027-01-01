@@ -23,7 +23,7 @@ const mcp = createMcpHandler(() => {
   );
 
   server.registerTool(
-    "get_family",
+    "get_family_birthdays",
     {
       description: "家族の誕生日と、あと何日かを返す。名前を省くと全員を返す",
       inputSchema: z.object({

@@ -1,4 +1,4 @@
-// Skills: Claude が必要なときに読む手順書（SKILL.md）を配る
+// Skills: Claude が必要なときに読む Skill（SKILL.md）を配る
 import { memorySkillFiles, SkillsExtension } from "@modelcontextprotocol/server/ext/skills";
 
 // Skill の本文（SKILL.md）。ここが唯一の元のファイル。直したら、もう一度デプロイする

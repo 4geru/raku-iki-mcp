@@ -12,7 +12,7 @@
 | [`3-days`](3-days/README.md) | 3 章 | あと何日かを数える | 日本の日付、テスト |
 | [`4-key`](4-key/README.md) | 4 章 | 公開用。鍵が合わないと 401 を返す | `auth.ts` |
 | [`5a-vague`](5a-vague/README.md) | 5 章の前半 | 失敗の例。説明文が「便利」だけ | `description` |
-| [`5b-clear`](5b-clear/README.md) | 5 章の後半 | 説明文を「何を返すか」に直す | 変わるのは 2 行だけ |
+| [`5b-clear`](5b-clear/README.md) | 5 章の後半 | 名前と説明文を「何を返すか」に直す | 変わるのは 3 行だけ |
 | [`6-answer`](6-answer/README.md) | 6 章 | 練習の答え。誕生月で絞る | `month` |
 
 5 章で足した `get_person` は、章の最後に消します。6 章の練習は `4-key` のコードから始めます。
@@ -57,11 +57,15 @@ claude mcp add --transport http birthday http://localhost:8000 --header "Authori
 
 `supabase init` と `supabase functions new birthday` のあと、`4-key` の `index.ts`・`birthday.ts`・`auth.ts`・`deno.json` を `supabase/functions/birthday/` に置きます。
 
-`supabase/config.toml` の `[functions.birthday]` にある `verify_jwt` を `false` に直します。行を足すのではなく、もうある行を書き換えます。
+`supabase/config.jsonc` の `verify_jwt` が `false` か確かめます（古い版は `config.toml`。`true` なら `false` に直します）。直すときは行を足さず、もうある行を書き換えます。
 
-```toml
-[functions.birthday]
-verify_jwt = false
+```jsonc
+"functions": {
+  "birthday": {
+    "verify_jwt": false
+    // ほかの行は省略
+  }
+}
 ```
 
 これで Supabase 側の確認は使わず、代わりに `auth.ts` が鍵を確かめます。
@@ -72,6 +76,8 @@ supabase secrets set BIRTHDAY_MCP_KEY="$KEY"
 supabase functions deploy birthday --use-api
 ```
 
+公開の前に確認を聞かれたら、`y` を入れます（Enter だけだと公開されません）。
+
 鍵はコードに書かず、Git やチャットにも貼らないでください。漏れたときは、鍵を作り直して `secrets set` をやり直し、Claude に登録した鍵も入れ替えます。
 
 ## 説明文のひな型（5 章）
@@ -80,7 +86,7 @@ supabase functions deploy birthday --use-api
 〔何を返すか〕を返す。〔いつ使うか〕について聞かれたら使う。〔何を返さないか〕は返さない。
 ```
 
-動画の実験の条件：質問は「お兄ちゃんの誕生日まで、あと何日？」の 1 つ、モデルは Claude Sonnet、2026-12-26、毎回新しい会話で 6 回ずつ。説明文が「便利」だけのときは 6 回とも `get_person` も呼ばれ、直した後は 6 回とも `get_family` だけが呼ばれました。別の質問やモデルでは結果が変わることがあります。
+動画の実験の条件：質問は「お兄ちゃんの誕生日まで、あと何日？」の 1 つ、モデルは Claude Sonnet、2026 年 12 月、毎回新しい会話で 6 回ずつ。説明文が「便利」だけのときは 6 回とも `get_person` も呼ばれ、名前と説明文を直した後は 6 回とも `get_family_birthdays` だけが呼ばれました。別の質問やモデルでは結果が変わることがあります。
 
 ## 外部サービスを呼ぶ tool の見本（6 章）
 
